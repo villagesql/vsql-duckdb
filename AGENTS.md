@@ -155,11 +155,11 @@ did not.
   against `out.buffer().size()` and raises an error instead. Do not remove
   those checks. On protocol 3 they were what stopped a silent truncation
   ([villagesql-server#1135](https://github.com/villagesql/villagesql-server/issues/1135)).
-- **The SDK and the server must both be 0.0.8 or newer.** Building against
-  the 0.0.8 SDK declares protocol 5, and `duckdb_basic.test` asserts that
-  protocol 5 was negotiated. The `sys_var` capability changed version in
-  0.0.8, so neither mix installs: a 0.0.7 server refuses this build, and a
-  0.0.8 server refuses one built against the 0.0.7 SDK. Both fail at
+- **Build with the SDK of the server you will run on, 0.0.8 or newer.** The
+  build uses the SDK's `include-dev/` headers, and `duckdb_basic.test` asserts
+  that protocol 5 or newer was negotiated. The `sys_var` capability changed
+  version in 0.0.8 and again after it, so a build from one side of a change
+  does not install on a server from the other. It fails at
   `INSTALL EXTENSION` with `no matching ABI version for capability
   'vsql::sys_var'`.
 - **Do not read a system variable's storage directly.** `snapshot()` in

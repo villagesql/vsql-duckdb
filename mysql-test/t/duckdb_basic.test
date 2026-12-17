@@ -1,10 +1,10 @@
 INSTALL EXTENSION vsql_duckdb;
 
 --echo #
---echo # The extension is built for protocol 5, and the server agrees to it.
+--echo # The extension is built for protocol 5 or newer, and the server agrees to it.
 --echo #
 
-SELECT NEGOTIATED_PROTOCOL FROM INFORMATION_SCHEMA.EXTENSION_REGISTRATION
+SELECT NEGOTIATED_PROTOCOL >= 5 FROM INFORMATION_SCHEMA.EXTENSION_REGISTRATION
 WHERE EXTENSION_NAME = 'vsql_duckdb';
 
 --echo #

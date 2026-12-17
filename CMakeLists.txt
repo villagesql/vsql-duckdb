@@ -22,6 +22,12 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(EXTENSION_NAME "vsql_duckdb")
 
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
+# Build against include-dev, the headers of the server this SDK came from. The
+# default tree is a frozen snapshot, and a preview capability can move past it:
+# its sys_var descriptor is no longer the one a current server accepts, so
+# INSTALL EXTENSION fails with "no matching ABI version for capability
+# 'vsql::sys_var'".
+set(VSQL_USE_DEV_ABI ON)
 find_package(VillageSQL REQUIRED)
 
 message(STATUS "VillageSQL SDK found at: ${VillageSQL_PREFIX}")
