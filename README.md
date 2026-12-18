@@ -59,7 +59,7 @@ first time and is then reused. Nothing is downloaded at run time.
 
 | | |
 |---|---|
-| A VillageSQL build or dev server, 0.0.8 or newer | The extension is built for extension protocol 5, which 0.0.8 introduced. A 0.0.7 server refuses to install it |
+| A VillageSQL build or dev server, 0.0.8 or newer | The extension needs extension protocol 5 or newer, which 0.0.8 introduced. Build with the SDK of the server you will run on; a different server version can refuse to install it |
 | A C++17 compiler and CMake 3.18 or newer | |
 | OpenSSL and libcurl development headers | DuckDB's HTTP reader uses both |
 | Git | DuckDB is fetched from its own repository at a pinned tag |

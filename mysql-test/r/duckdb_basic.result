@@ -1,11 +1,11 @@
 INSTALL EXTENSION vsql_duckdb;
 #
-# The extension is built for protocol 5, and the server agrees to it.
+# The extension is built for protocol 5 or newer, and the server agrees to it.
 #
-SELECT NEGOTIATED_PROTOCOL FROM INFORMATION_SCHEMA.EXTENSION_REGISTRATION
+SELECT NEGOTIATED_PROTOCOL >= 5 FROM INFORMATION_SCHEMA.EXTENSION_REGISTRATION
 WHERE EXTENSION_NAME = 'vsql_duckdb';
-NEGOTIATED_PROTOCOL
-5
+NEGOTIATED_PROTOCOL >= 5
+1
 #
 # The engine reports which readers it was built with, and no start-up
 # error. An empty error also means the engine passed its own check that
